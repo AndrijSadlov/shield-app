@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-mundir: #4D4634;
+  --color-mundir-dark: #1e1c12;
+  --color-mundir-light: #5c5440;
+  --color-gold: #F39200;
+  --color-gold-hover: #d97f00;
+  --color-steel: #707276;
+  --color-sky: #293757;
+  --color-wave: #035C6B;
+  --color-text-primary: #F5F0E8;
+  --color-text-muted: #A89F8C;
+  --color-surface: #2a2718;
+  --color-border: #3d3a2a;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background-color: var(--color-mundir-dark);
+  color: var(--color-text-primary);
+  font-family: 'Roboto Condensed', system-ui, -apple-system, sans-serif;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 font-semibold transition-colors rounded text-sm;
+  }
+  .btn-primary {
+    @apply btn bg-gold text-mundir-dark hover:bg-gold-hover;
+  }
+  .btn-secondary {
+    @apply btn bg-surface text-text-primary border border-border hover:bg-mundir-light;
+  }
+  .btn-danger {
+    @apply btn bg-crit-critical text-white hover:bg-red-700;
+  }
+  .card {
+    @apply bg-surface border border-border rounded p-5;
+  }
+  .input {
+    @apply w-full bg-surface border border-border rounded px-3 py-2 text-text-primary
+           focus:outline-none focus:border-gold transition-colors;
+  }
+  .label {
+    @apply block text-sm font-medium text-text-muted mb-1;
+  }
+  .table-th {
+    @apply text-left px-3 py-2 text-xs font-semibold uppercase tracking-wider text-text-muted bg-mundir;
+  }
+  .table-td {
+    @apply px-3 py-2 border-t border-border;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-mundir-dark); }
+::-webkit-scrollbar-thumb { background: var(--color-mundir-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }

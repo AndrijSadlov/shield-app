@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: shield-postgres
+    environment:
+      POSTGRES_DB: shield_db
+      POSTGRES_USER: shield_user
+      POSTGRES_PASSWORD: shield_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shield_user -d shield_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: ./backend
+    container_name: shield-backend
+    environment:
+      DB_HOST: postgres
+      DB_NAME: shield_db
+      DB_USER: shield_user
+      DB_PASS: shield_pass
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: shield-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - app
+
+volumes:
+  postgres_data:
